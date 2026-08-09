@@ -1,35 +1,41 @@
 import os
-
-try:
-    from ollama import Client
-except Exception:
-    Client = None
+import requests
 
 
 class OllamaLLM:
     def __init__(self, model_name: str, host: str):
         self.model_name = model_name
-        self.client = Client(host=host)
+        self.host = host.rstrip("/")
+        self.api_url = f"{self.host}/api/generate"
 
     def complete(self, prompt: str):
-        result = self.client.generate(
-            model=self.model_name,
-            prompt=prompt
-        )
+        payload = {
+            "model": self.model_name,
+            "prompt": prompt,
+            "stream": False,
+            "options": {
+                "num_ctx": 1024,
+                "num_gpu": 1,
+                "use_mmap": True
+            }
+        }
+
+        response = requests.post(self.api_url, json=payload, timeout=120)
+        response.raise_for_status()
+
+        data = response.json()
+        text = data.get("response", "")
 
         class Response:
             def __init__(self, text: str):
                 self.text = text
 
-        return Response(result.get("response", "").strip())
+        return Response(str(text).strip())
 
 
 def get_llm():
-    if Client is None:
-        return None
-
     model_name = os.getenv("MODEL_NAME", "llama3.2:1b")
-    host = os.getenv("OLLAMA_URL", "http://localhost:11434")
+    host = os.getenv("OLLAMA_URL", "http://172.17.0.1:11434")
 
     try:
         return OllamaLLM(model_name=model_name, host=host)
