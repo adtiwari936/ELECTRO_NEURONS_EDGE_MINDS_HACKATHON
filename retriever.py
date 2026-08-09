@@ -48,7 +48,7 @@ def local_search(
                     Evidence(
                         file=file,
                         score=score,
-                        snippet=chunk[:snippet_chars].strip()
+                        snippet=chunk
                     )
                 )
 
