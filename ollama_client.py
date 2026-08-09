@@ -1,23 +1,38 @@
-from functools import lru_cache
-from config import Config
+import os
 
 try:
-    from llama_index.llms.ollama import Ollama
+    from ollama import Client
 except Exception:
-    Ollama = None
+    Client = None
 
-@lru_cache(maxsize=1)
+
+class OllamaLLM:
+    def __init__(self, model_name: str, host: str):
+        self.model_name = model_name
+        self.client = Client(host=host)
+
+    def complete(self, prompt: str):
+        result = self.client.generate(
+            model=self.model_name,
+            prompt=prompt
+        )
+
+        class Response:
+            def __init__(self, text: str):
+                self.text = text
+
+        return Response(result.get("response", "").strip())
+
+
 def get_llm():
-    if Ollama is None:
+    if Client is None:
         return None
 
-    cfg = Config()
+    model_name = os.getenv("MODEL_NAME", "llama3.2:1b")
+    host = os.getenv("OLLAMA_URL", "http://localhost:11434")
 
     try:
-        return Ollama(
-            model=cfg.model_name,
-            base_url=cfg.ollama_url,
-            request_timeout=120.0
-        )
+        return OllamaLLM(model_name=model_name, host=host)
     except Exception:
         return None
+

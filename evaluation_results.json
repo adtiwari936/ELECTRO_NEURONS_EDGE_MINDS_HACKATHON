@@ -3,66 +3,66 @@
     "topic": "which soil types support intensive agriculture",
     "accuracy_score": 1.0,
     "retrieval_score": 1.0,
-    "faithfulness_score": 0.6453488372093024
+    "faithfulness_score": 0.49390243902439024
   },
   {
-    "topic": "which soil types support intensive agriculture",
-    "accuracy_score": 1.0,
-    "retrieval_score": 1.0,
-    "faithfulness_score": 0.42735042735042733
+    "topic": "Mathematics in ancient India",
+    "accuracy_score": 0.75,
+    "retrieval_score": 0.0,
+    "faithfulness_score": 0.7296875
   },
   {
     "topic": "how can farmers reduce crop loss during drought",
     "accuracy_score": 1.0,
     "retrieval_score": 1.0,
-    "faithfulness_score": 0.43468468468468463
+    "faithfulness_score": 0.38396226415094337
   },
   {
     "topic": "what factors influence agricultural productivity",
-    "accuracy_score": 0.75,
-    "retrieval_score": 0.6666666666666666,
-    "faithfulness_score": 0.44075144508670516
+    "accuracy_score": 1.0,
+    "retrieval_score": 1.0,
+    "faithfulness_score": 0.46
   },
   {
     "topic": "impact of climate change on crop yield in India",
     "accuracy_score": 1.0,
     "retrieval_score": 1.0,
-    "faithfulness_score": 0.4008
+    "faithfulness_score": 0.4227722772277228
   },
   {
     "topic": "how does climate affect farm profitability",
     "accuracy_score": 1.0,
     "retrieval_score": 0.6666666666666666,
-    "faithfulness_score": 0.5633333333333334
+    "faithfulness_score": 0.5745033112582781
   },
   {
     "topic": "how do irrigation methods help during dry seasons",
     "accuracy_score": 1.0,
     "retrieval_score": 1.0,
-    "faithfulness_score": 0.4025316455696203
+    "faithfulness_score": 0.45816326530612245
   },
   {
     "topic": "how does soil moisture affect crop performance",
     "accuracy_score": 0.75,
     "retrieval_score": 1.0,
-    "faithfulness_score": 0.4471153846153846
+    "faithfulness_score": 0.41402714932126694
   },
   {
     "topic": "how do rising temperatures affect wheat production",
     "accuracy_score": 1.0,
     "retrieval_score": 1.0,
-    "faithfulness_score": 0.41794871794871796
+    "faithfulness_score": 0.43452380952380953
   },
   {
     "topic": "how do farm costs affect profitability",
     "accuracy_score": 0.75,
     "retrieval_score": 1.0,
-    "faithfulness_score": 0.4166666666666667
+    "faithfulness_score": 0.39302884615384615
   },
   {
     "topic": "how do farming adaptations improve resilience to climate change",
-    "accuracy_score": 1.0,
+    "accuracy_score": 0.75,
     "retrieval_score": 1.0,
-    "faithfulness_score": 0.5258064516129032
+    "faithfulness_score": 0.33256880733944955
   }
 ]

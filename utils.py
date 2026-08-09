@@ -2,35 +2,35 @@ import re
 from pathlib import Path
 from typing import List
 
-def ensure_dir(path: Path) -> None:
-    path.mkdir(parents=True, exist_ok=True)
 
 def read_text_file(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="ignore")
 
-def normalize_text(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip().lower()
 
-def tokenize(text: str) -> List[str]:
-    return re.findall(r"\b[a-zA-Z0-9]+\b", text.lower())
-
-def chunk_text(text: str, chunk_size: int = 700, overlap: int = 120) -> List[str]:
-    text = text.strip()
+def chunk_text(text: str, chunk_size: int = 600, overlap: int = 100) -> List[str]:
+    text = re.sub(r"\s+", " ", text).strip()
     if not text:
         return []
 
     chunks = []
-    start = 0
     step = max(1, chunk_size - overlap)
+    i = 0
 
-    while start < len(text):
-        chunk = text[start:start + chunk_size]
-        chunks.append(chunk)
-        start += step
+    while i < len(text):
+        chunks.append(text[i:i + chunk_size])
+        i += step
 
     return chunks
 
-def keyword_score(query: str, chunk: str) -> int:
-    q_tokens = tokenize(query)
-    c_text = normalize_text(chunk)
-    return sum(1 for token in q_tokens if token in c_text)
+
+def keyword_score(query: str, text: str) -> int:
+    query_words = [
+        w.lower() for w in re.findall(r"[a-zA-Z0-9]+", query)
+        if len(w) > 2
+    ]
+    text_lower = text.lower()
+    return sum(text_lower.count(word) for word in query_words)
+
+
+def ensure_dir(path: Path):
+    path.mkdir(parents=True, exist_ok=True)

@@ -10,13 +10,14 @@
     ]
   },
   {
-    "topic": "which soil types support intensive agriculture",
-    "expected_keywords": ["soil", "loamy", "clay", "sandy"],
-    "expected_sources": ["soil.md"],
+    "topic": "Mathematics in ancient India",
+    "expected_keywords": ["Mathematics", "Calculus", "Geometry", "Ancient India"],
+    "expected_sources": ["mathematics_anciend.md"],
     "expected_answer_points": [
-      "loamy soil supports intensive agriculture",
-      "clay soils retain more water",
-      "sandy soils drain quickly and need more irrigation"
+      "arithmetic and algebra",
+      "numeral system, zero, advanced geometry, algebraic methods, and early trigonometric ideas",
+      "Precise Geometries in ancient India",
+      "Development of Calculus in ancient India"
     ]
   },
   {

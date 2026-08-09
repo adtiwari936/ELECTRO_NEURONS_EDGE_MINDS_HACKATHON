@@ -1,4 +1,5 @@
 import argparse
+
 from agent import run_agent
 
 
@@ -12,9 +13,7 @@ def main():
     )
 
     args = parser.parse_args()
-
     result = run_agent(args.topic)
-
     print(result)
 
 
