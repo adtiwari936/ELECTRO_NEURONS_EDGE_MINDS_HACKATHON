@@ -22,15 +22,13 @@ class OllamaLLM:
 
         response = requests.post(self.api_url, json=payload, timeout=120)
         response.raise_for_status()
-
         data = response.json()
-        text = data.get("response", "")
 
         class Response:
             def __init__(self, text: str):
                 self.text = text
 
-        return Response(str(text).strip())
+        return Response(str(data.get("response", "")).strip())
 
 
 def get_llm():
